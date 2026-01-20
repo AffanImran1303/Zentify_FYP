@@ -30,16 +30,31 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+
   mobile_scanner: ^4.0.0
   qr_flutter: ^4.1.0
-  google_maps_flutter: ^2.5.0
+  flutter_map: ^6.1.0
+  latlong2: ^0.9.0    # Required for Latitude/Longitude coordinates
+  geolocator: ^10.1.0
   intl: ^0.19.0
+  url_launcher: ^6.3.2
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
-  web3dart: ^3.0.1
+  web3dart: ^2.7.3
   http: ^1.6.0
+  firebase_core: ^4.3.0
+  cloud_firestore: ^6.1.1
+  vibration: ^2.0.1
+  web3auth_flutter: ^4.0.0 # Latest Web3Auth SDK
+  provider: ^6.1.1
+  shared_preferences: ^2.2.2
+  path_provider: ^2.1.2     # To find temporary storage
+  screenshot: ^3.0.0        # To capture the widget as an image
+  pdf: ^3.10.8              # To create the PDF file
+  printing: ^5.11.1
+  convert: ^3.1.1
 
 dev_dependencies:
   flutter_test:
@@ -64,6 +79,8 @@ flutter:
   uses-material-design: true
   assets:
   - assets/images/
+  - assets/abi/
+  - assets/icons/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

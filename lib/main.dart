@@ -1,24 +1,34 @@
 // lib/main.dart
 import 'package:flutter/material.dart';
-import 'core/splash_screen.dart'; // Import your new splash screen
+import 'package:firebase_core/firebase_core.dart';
+import 'package:provider/provider.dart'; // Required for MultiProvider
+import 'firebase_options.dart';
+import 'app.dart'; 
+import 'data/auth/web3auth_service.dart'; // Import your service
+import 'providers/auth_provider.dart';     // Import your provider
 
-void main() {
-  runApp(const MyApp());
-}
+Future<void> main() async {
+  // 1. Ensure Flutter bindings are initialized
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  // 2. Initialize Firebase
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  // 3. Initialize Web3Auth Service
+  final authService = Web3AuthService();
+  await authService.init();
 
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Zentify App',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-        useMaterial3: true,
-      ),
-      // The splash screen is the first thing the user sees
-      home: const SplashScreen(), 
-    );
-  }
+  // 4. Run App with Providers
+  runApp(
+    MultiProvider(
+      providers: [
+        // This makes AuthProvider available throughout your entire app
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        // In the future, you can add AdminProvider or BlockchainProvider here
+      ],
+      child: const ZentifyApp(), 
+    ),
+  );
 }
